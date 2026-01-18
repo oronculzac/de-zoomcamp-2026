@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 # coding: utf-8
 
+import click
 import pandas as pd
 from sqlalchemy import create_engine
 from tqdm.auto import tqdm
-
 dtype = {
     "VendorID": "Int64",
     "passenger_count": "Int64",
@@ -72,28 +72,38 @@ def ingest_data(
 
     print(f'done ingesting to {target_table}')
 
-def main():
-    pg_user = 'root'
-    pg_pass = 'root'
-    pg_host = 'localhost'
-    pg_port = '5432'
-    pg_db = 'ny_taxi'
-    year = 2021
-    month = 1
-    chunksize = 100000
-    target_table = 'yellow_taxi_data'
 
-    engine = create_engine(f'postgresql://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}')
+@click.command()
+@click.option('--pg_user', default='root', help='Username for PostgreSQL')
+@click.option('--pg_pass', default='root', help='Password for PostgreSQL')
+@click.option('--pg_host', default='localhost', help='Host for PostgreSQL')
+@click.option('--pg_port', default=5432, type=int, help='Port for PostgreSQL')
+@click.option('--pg_db', default='ny_taxi', help='Database name for PostgreSQL')
+@click.option('--year', default=2021, type=int, help='Year of the taxi data')
+@click.option('--month', default=1, type=int, help='Month of the taxi data')
+@click.option('--chunksize', default=100000, type=int, help='Size of chunks to read from CSV')
+@click.option('--target_table', default='yellow_taxi_data', help='Name of the target table in PostgreSQL')
+def main(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, chunksize, target_table):
+    """
+    Downloads NYC taxi data for a given year and month, and ingests it into a PostgreSQL database.
+    """
+    engine = create_engine(
+        f'postgresql://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}'
+    )
     url_prefix = 'https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow'
 
     url = f'{url_prefix}/yellow_tripdata_{year:04d}-{month:02d}.csv.gz'
+
+    click.echo(f"Downloading data from {url}...")
 
     ingest_data(
         url=url,
         engine=engine,
         target_table=target_table,
-        chunksize=chunksize
+        chunksize=chunksize,
     )
+
+    click.echo("Data ingestion complete.")
 
 if __name__ == '__main__':
     main()

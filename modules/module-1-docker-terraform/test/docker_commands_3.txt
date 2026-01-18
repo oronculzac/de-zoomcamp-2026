@@ -1,0 +1,10 @@
+# Removes the 'my-image' image.
+docker rmi my-image
+# Creates a new volume named 'my-volume'.
+docker volume create my-volume
+# Lists all available Docker volumes.
+docker volume ls
+# Displays detailed information about 'my-volume'.
+docker volume inspect my-volume
+# Removes the 'my-volume' volume.
+docker volume rm my-volume

@@ -1,0 +1,10 @@
+# Run a simple "hello-world" container to test Docker installation.
+docker run hello-world
+# List all containers, including stopped ones.
+docker ps -a
+# List all Docker images on the system.
+docker images
+# Build a Docker image from a Dockerfile in the current directory and tag it as 'my-image'.
+docker build -t my-image .
+# Download the latest Ubuntu image from Docker Hub.
+docker pull ubuntu

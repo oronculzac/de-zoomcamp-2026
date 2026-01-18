@@ -6,6 +6,7 @@ My solutions and notes for Module 1 of the Data Engineering Zoomcamp.
 
 - `notes.md` - My learning notes
 - `docker/` - Docker configs and scripts
+- `.gitignore` - Git ignore configuration
 - `terraform/` - Terraform infrastructure code
 
 ## 🎯 Status

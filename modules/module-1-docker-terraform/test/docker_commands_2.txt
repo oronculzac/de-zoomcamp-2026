@@ -1,0 +1,10 @@
+# Start an existing, stopped container named 'my-container'.
+docker start my-container
+# Stop a running container named 'my-container'.
+docker stop my-container
+# Remove a stopped container named 'my-container'.
+docker rm my-container
+# Open an interactive bash shell inside a running container named 'my-container'.
+docker exec -it my-container bash
+# Fetch the logs of a container named 'my-container'.
+docker logs my-container

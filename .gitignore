@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 *.so
+# Ignore Docker-managed data directories
+ny_taxi_postgres_data/
 
 # Virtual environments
 .venv/
@@ -20,3 +22,8 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Ignore parquet files
+*.parquet
+# You can also be more specific if you prefer
+# modules/module-1-docker-terraform/pipeline/ny_taxi_postgres_data/
